@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
+import { Reveal } from "@/components/reveal";
 import { TrackedAnchor, TrackedLink } from "@/components/tracked-link";
 import { FAQ } from "@/lib/faq";
 import { PLANS, SITE, formatArs, whatsappLink } from "@/lib/site";
@@ -49,11 +50,9 @@ export default function ServiciosPage() {
 
       <section aria-label="Planes" className="container-x py-8">
         <ul className="grid gap-6 lg:grid-cols-4">
-          {PLANS.map((p) => (
-            <li
-              key={p.id}
-              className={`card flex flex-col ${p.highlighted ? "border-2 border-ink shadow-[6px_6px_0_0_var(--ink)]" : ""}`}
-            >
+          {PLANS.map((p, i) => (
+            <Reveal as="li" key={p.id} delay={i * 90} className="flex">
+            <div className={`card lift flex w-full flex-col !rounded-[2rem] ${p.highlighted ? "!border-2 !border-ink bg-paper" : ""}`}>
               {p.highlighted && <p className="eyebrow mb-2 text-ink">Más elegido</p>}
               <h2 className="text-2xl">{p.name}</h2>
               <p className="mt-1 text-ink-2">{p.blurb}</p>
@@ -78,7 +77,8 @@ export default function ServiciosPage() {
               >
                 {p.priceArs === 0 ? "Empezar gratis" : `Empezar con ${p.name}`}
               </TrackedLink>
-            </li>
+            </div>
+            </Reveal>
           ))}
         </ul>
         <p className="mt-6 text-sm text-ink-2">

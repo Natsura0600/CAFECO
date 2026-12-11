@@ -6,7 +6,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
   return (
     <>
       <SiteHeader />
-      <main id="contenido">{children}</main>
+      <main id="contenido" className="pt-24 sm:pt-28">{children}</main>
       <SiteFooter />
       <WhatsappFab />
     </>

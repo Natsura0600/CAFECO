@@ -28,7 +28,7 @@ export function MobileNav({ links }: { links: { href: string; label: string }[] 
         <nav
           id="mobile-menu"
           aria-label="Menú principal"
-          className="absolute inset-x-0 top-full border-b-2 border-ink bg-cream px-5 pb-5 pt-2 shadow-lg"
+          className="absolute inset-x-0 top-full mt-2 rounded-3xl border border-line bg-paper px-5 pb-4 pt-2 shadow-xl"
         >
           <ul className="flex flex-col">
             {links.map((l) => (

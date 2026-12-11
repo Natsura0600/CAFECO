@@ -41,7 +41,7 @@ export const PLANS: PlanInfo[] = [
   {
     id: "basico",
     name: "Básico",
-    priceArs: 15000,
+    priceArs: 20000,
     maxContracts: 15,
     blurb: "Para quien administra pocas propiedades.",
     features: ["Hasta 15 contratos vigentes", "Todo lo del plan Gratis", "Vista de cobros para propietarios", "Avisos de vencimiento y ajuste"],
@@ -49,7 +49,7 @@ export const PLANS: PlanInfo[] = [
   {
     id: "pro",
     name: "Pro",
-    priceArs: 29000,
+    priceArs: 40000,
     maxContracts: 50,
     blurb: "El plan de la mayoría de las inmobiliarias chicas.",
     features: ["Hasta 50 contratos vigentes", "Todo lo del plan Básico", "Recordatorios de pago por WhatsApp y mail", "Soporte por WhatsApp"],
@@ -58,7 +58,7 @@ export const PLANS: PlanInfo[] = [
   {
     id: "estudio",
     name: "Estudio",
-    priceArs: 45000,
+    priceArs: 60000,
     maxContracts: 150,
     blurb: "Para carteras grandes.",
     features: ["Hasta 150 contratos vigentes", "Todo lo del plan Pro", "Carga inicial de tus contratos por nuestro equipo", "Soporte prioritario"],

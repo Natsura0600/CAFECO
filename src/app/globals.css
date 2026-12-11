@@ -99,3 +99,32 @@ h1, h2, h3 {
   .no-print, [role="dialog"], .sr-only-skip { display: none !important; }
   body { background: #fff; }
 }
+
+/* ---------- Movimiento (todo se apaga con "reducir movimiento") ---------- */
+.reveal { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 22px, 0); } to { opacity: 1; transform: none; } }
+.rise { opacity: 0; animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@keyframes bob { 0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); } 50% { transform: translate3d(0, -10px, 0) rotate(var(--r, 0deg)); } }
+.bob { animation: bob 6s ease-in-out infinite; }
+
+@keyframes marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+@keyframes fillbar { from { transform: scaleX(0); } to { transform: scaleX(var(--to, 1)); } }
+.in-view .fillbar, .is-in .fillbar { animation: fillbar 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both; }
+.fillbar { transform-origin: left; transform: scaleX(var(--to, 1)); }
+
+.lift { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s; }
+.lift:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -22px rgba(20, 18, 16, 0.45); }
+
+.screen { transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .rise { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .bob, .marquee-track, .fillbar { animation: none !important; }
+}
+@media (max-width: 640px) { .marquee-track { animation-duration: 28s; } }

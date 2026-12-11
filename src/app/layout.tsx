@@ -54,6 +54,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="es" className={`${fraunces.variable} ${dmSans.variable}`}>
       <body className="min-h-dvh">
+        <noscript>
+          <style>{".reveal,.rise{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
         <a href="#contenido" className="sr-only-skip">
           Saltar al contenido
         </a>

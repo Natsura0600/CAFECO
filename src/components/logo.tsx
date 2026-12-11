@@ -10,11 +10,11 @@ export function LogoMark({ size = 36 }: { size?: number }) {
   );
 }
 
-export function Logo({ className = "" }: { className?: string }) {
+export function Logo({ className = "", compact = false }: { className?: string; compact?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+    <span className={`inline-flex items-center ${compact ? "gap-0" : "gap-2.5"} transition-all duration-500 ${className}`}>
       <LogoMark />
-      <span className="whitespace-nowrap font-display text-lg font-semibold leading-none tracking-tight">
+      <span className={`inline-block whitespace-nowrap font-display text-lg font-semibold leading-none tracking-tight transition-all duration-500 ${compact ? "max-w-0 opacity-0" : "max-w-[10rem] opacity-100"} overflow-hidden`}>
         CO <span className="font-normal">Soluciones</span>
       </span>
     </span>
