@@ -4,9 +4,11 @@ import { Pool, type QueryResultRow } from "pg";
 const globalForPg = globalThis as unknown as { pgPool?: Pool };
 
 function createPool(): Pool {
-  const url = process.env.DATABASE_URL;
+  // Conexion directa si existe (el pooler de Neon no admite fijar el schema al conectar).
+  const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
   if (!url) throw new Error("Falta la variable de entorno DATABASE_URL");
-  return new Pool({ connectionString: url, max: 5, idleTimeoutMillis: 20_000 });
+  // Todas las tablas de CO Café viven en el schema "cafe".
+  return new Pool({ connectionString: url, max: 5, idleTimeoutMillis: 20_000, options: "-c search_path=cafe" });
 }
 
 export function pool(): Pool {
