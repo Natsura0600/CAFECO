@@ -12,13 +12,14 @@ export function SiteFooter() {
             <Logo />
           </div>
           <p className="mt-4 max-w-sm text-sm text-cream/80">
-            Software para administrar alquileres: contratos, cobros, ajustes y recibos. Servicios digitales hechos a medida.
+            CO Café es la rama de {SITE.brand} para cafeterías: carta con QR y pedidos en tu panel.
           </p>
         </div>
         <nav aria-label="Secciones">
           <h2 className="font-sans text-sm font-bold uppercase tracking-widest text-cream/70">Sitio</h2>
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link href="/servicios" className="hover:underline">Servicios y planes</Link></li>
+            <li><Link href="/demo" className="hover:underline">Carta de ejemplo</Link></li>
             <li><Link href="/contacto" className="hover:underline">Contacto</Link></li>
             <li><Link href="/ingresar" className="hover:underline">Ingresar</Link></li>
           </ul>

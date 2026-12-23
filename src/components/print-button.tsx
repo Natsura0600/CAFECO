@@ -2,8 +2,8 @@
 
 export function PrintButton() {
   return (
-    <button type="button" className="btn btn-primary" onClick={() => window.print()}>
-      Imprimir o guardar como PDF
+    <button type="button" onClick={() => window.print()} className="btn btn-primary btn-sm no-print">
+      Imprimir los QR
     </button>
   );
 }

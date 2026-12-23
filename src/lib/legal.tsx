@@ -35,19 +35,18 @@ export const LEGAL_DOCS: LegalDoc[] = [
         </ul>
         <h2>Objeto</h2>
         <p>
-          Este sitio ofrece {SITE.product}, un servicio digital para que inmobiliarias y administradores gestionen contratos de alquiler,
-          cobros, ajustes y recibos.
+          Este sitio ofrece {SITE.product}, un servicio digital para que cafeterías y restaurantes publiquen su carta en internet con un
+          link y un código QR.
         </p>
         <h2>Propiedad intelectual</h2>
         <p>
-          El diseño, los textos, las marcas y el software del sitio pertenecen a {SITE.brand} o se usan con licencia. Cada cuenta es
-          responsable de los datos que carga (contratos, propietarios, inquilinos, montos y pagos) y declara tener derecho a usarlos.
+          El diseño, los textos, las marcas y el software del sitio pertenecen a {SITE.brand} o se usan con licencia. Cada local es
+          responsable del contenido que carga en su carta (nombres, descripciones, precios e imágenes) y declara tener derecho a usarlo.
         </p>
         <h2>Responsabilidad</h2>
         <p>
           Hacemos lo posible por mantener el servicio disponible y la información correcta, pero no garantizamos que funcione sin
-          interrupciones. Los cálculos de ajuste (ICL, IPC o porcentaje fijo) son una ayuda y deben verificarse contra el contrato: la responsabilidad de los montos
-          finalmente aplicados es de quien administra el alquiler.
+          interrupciones. Los precios y datos de cada carta son responsabilidad del local que la publica.
         </p>
         <h2>Ley aplicable</h2>
         <p>Estas condiciones se rigen por las leyes de la República Argentina. {TODO} (jurisdicción competente).</p>
@@ -68,13 +67,11 @@ export const LEGAL_DOCS: LegalDoc[] = [
         <h2>Qué datos recolectamos</h2>
         <ul>
           <li>
-            <strong>Al crear una cuenta:</strong> nombre, email, contraseña (guardada de forma encriptada, nunca en texto plano) y nombre de tu
-            inmobiliaria.
+            <strong>Al crear una cuenta:</strong> nombre, email, contraseña (guardada de forma encriptada, nunca en texto plano) y nombre del
+            local.
           </li>
           <li>
-            <strong>Al usar el panel:</strong> los datos que cargues de propietarios, inquilinos, propiedades, contratos, cobros y pagos (por ejemplo nombres, teléfonos, emails,
-            direcciones y montos). Sobre los datos de tus propietarios e inquilinos, vos sos el responsable y nosotros los tratamos por tu cuenta
-            para brindarte el servicio.
+            <strong>Al usar el panel:</strong> los datos de tu carta (categorías, productos, precios), el WhatsApp y la descripción de tu cafetería. <strong>Pedidos:</strong> cuando un cliente pide desde la carta, guardamos el detalle del pedido, la mesa y el nombre o apodo que el cliente escriba (opcional). Esos datos pertenecen a la cafetería, se muestran solo en su panel y se borran automáticamente a los 30 días.
           </li>
           <li>
             <strong>Al escribirnos:</strong> nombre, email, teléfono (opcional) y el contenido de tu mensaje.
@@ -101,7 +98,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
         </p>
         <h2>Cuánto tiempo los conservamos</h2>
         <p>
-          Mientras tu cuenta esté activa. Si la eliminás desde tu panel, borramos tu cuenta, todos los datos que cargaste y tus sesiones. Los mensajes de
+          Mientras tu cuenta esté activa. Si la eliminás desde tu panel, borramos tu cuenta, tu carta y tus sesiones. Los mensajes de
           contacto se conservan {TODO} meses.
         </p>
         <h2>Tus derechos</h2>
@@ -151,19 +148,22 @@ export const LEGAL_DOCS: LegalDoc[] = [
   {
     slug: "terminos",
     title: "Términos y condiciones",
-    description: "Condiciones del servicio Gestión de Alquileres: planes, pagos, prueba gratis y cancelación.",
+    description: "Condiciones del servicio CO Café: planes, pagos, prueba gratis y cancelación.",
     updated: "2026-12-11",
     body: (
       <>
         <h2>El servicio</h2>
         <p>
-          {SITE.product} permite a inmobiliarias y administradores gestionar contratos de alquiler, cobros, ajustes y recibos. Al crear una cuenta
-          aceptás estos términos.
+          {SITE.product} permite a una cafetería crear y publicar su carta digital con link y código QR y, en los planes que lo incluyen,
+          recibir pedidos desde la mesa en su panel. Es un servicio de {SITE.brand}. Al crear una cuenta aceptás estos términos.
+        </p>
+        <p>
+          Los pedidos se arman en la carta y llegan al panel de la cafetería. {SITE.product} no procesa pagos: la atención, la preparación y el cobro son responsabilidad de la cafetería. Los pedidos se conservan 30 días.
         </p>
         <h2>Prueba gratis y planes</h2>
         <p>
-          Todas las cuentas nuevas tienen {SITE.trialDays} días de prueba sin costo. Al terminar, si no hay un plan activo, la cuenta
-          pasa al plan Gratis (1 contrato vigente) sin perder datos. Los precios de los planes se publican en <Link href="/servicios">Servicios</Link>, en pesos
+          Todas las cuentas nuevas tienen {SITE.trialDays} días de prueba sin costo. Al terminar, si no hay un plan activo, la carta
+          pública se pausa (no se borra). Los precios de los planes se publican en <Link href="/servicios">Servicios</Link>, en pesos
           argentinos y por mes. {TODO} (tratamiento del IVA).
         </p>
         <h2>Pagos y activación</h2>
@@ -181,11 +181,10 @@ export const LEGAL_DOCS: LegalDoc[] = [
           No podés usar el servicio para publicar contenido ilegal, engañoso o que infrinja derechos de terceros. Podemos suspender cuentas
           que incumplan estas reglas.
         </p>
-        <h2>Datos que cargás</h2>
+        <h2>Contenido del local</h2>
         <p>
-          Sos responsable de la información que cargás, de contar con el consentimiento que corresponda de propietarios e inquilinos, y de
-          verificar los cálculos de ajuste contra tus contratos. Los recibos emitidos por el sistema son un comprobante interno: su validez
-          fiscal y legal depende de tu actividad. {TODO}
+          Sos responsable de la información de tu carta, incluidos los precios. Nos otorgás permiso para mostrarla públicamente mientras
+          dure tu cuenta.
         </p>
         <h2>Cambios</h2>
         <p>Podemos actualizar estos términos. Si los cambios son importantes te avisaremos por email.</p>

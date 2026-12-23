@@ -4,7 +4,7 @@ import { LEGAL_DOCS } from "@/lib/legal";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const pages = ["", "/servicios", "/contacto"].map((p) => ({
+  const pages = ["", "/servicios", "/contacto", "/demo"].map((p) => ({
     url: `${SITE.url}${p}`,
     lastModified: now,
     changeFrequency: "monthly" as const,

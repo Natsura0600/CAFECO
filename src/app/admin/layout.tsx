@@ -28,7 +28,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <PanelNav
             links={[
               { href: "/admin", label: "Cuentas" },
-              { href: "/admin/indices", label: "Índices" },
               { href: "/admin/mensajes", label: "Mensajes" },
             ]}
           />

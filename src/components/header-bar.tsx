@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Logo } from "@/components/logo";
 import { MobileNav } from "@/components/mobile-nav";
 import { TrackedLink } from "@/components/tracked-link";
@@ -11,7 +11,6 @@ type NavLink = { href: string; label: string };
 /** Barra flotante con la marca de CO Soluciones: se achica al scrollear y muestra el avance de la pagina. */
 export function HeaderBar({ links, loggedIn }: { links: NavLink[]; loggedIn: boolean }) {
   const [compact, setCompact] = useState(false);
-  const progress = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     let raf = 0;
@@ -19,8 +18,6 @@ export function HeaderBar({ links, loggedIn }: { links: NavLink[]; loggedIn: boo
       raf = 0;
       const y = window.scrollY;
       setCompact((c) => (c ? y > 12 : y > 48));
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -46,10 +43,7 @@ export function HeaderBar({ links, loggedIn }: { links: NavLink[]; loggedIn: boo
           compact ? "max-w-xl px-2.5 py-1.5 shadow-[0_8px_30px_-12px_rgba(20,18,16,0.35)]" : "max-w-5xl px-4 py-2.5 shadow-[0_2px_0_0_rgba(20,18,16,0.04)]"
         }`}
       >
-        <span aria-hidden="true" className="pointer-events-none absolute inset-x-6 bottom-0 h-[2px] overflow-hidden rounded-full">
-          <span ref={progress} className="block h-full origin-left bg-ink" style={{ transform: "scaleX(0)" }} />
-        </span>
-        <Link href="/" aria-label="CO Soluciones - Inicio" className="shrink-0">
+        <Link href="/" aria-label="CO Café - Inicio" className="shrink-0">
           <Logo compact={compact} />
         </Link>
         <nav aria-label="Principal" className="hidden items-center gap-1 md:flex">

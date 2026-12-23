@@ -22,19 +22,19 @@ const dmSans = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.product} para inmobiliarias | ${SITE.brand}`,
+    default: `${SITE.product}: carta con QR y pedidos en tu panel para cafeterías | ${SITE.brand}`,
     template: `%s | ${SITE.brand}`,
   },
   description:
-    "Administrá tus alquileres: contratos, cobros, recibos y ajustes por ICL, IPC o porcentaje fijo. Gratis para 1 contrato, probalo 14 días con todo.",
+    "Creá la carta digital de tu cafetería con QR por mesa y recibí los pedidos en tu panel. Actualizá precios en segundos. Probala gratis 14 días.",
   applicationName: `${SITE.product} by ${SITE.brand}`,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: SITE.brand,
     locale: "es_AR",
-    title: `${SITE.product} para inmobiliarias`,
-    description: "Contratos, cobros y ajustes de alquiler en un solo lugar. Probalo gratis 14 días.",
+    title: `${SITE.product}: carta con QR y pedidos en tu panel`,
+    description: "Tu carta siempre al día y los pedidos de la mesa directo a tu panel. Probala gratis 14 días.",
     url: "/",
   },
   twitter: { card: "summary_large_image", title: `${SITE.product} by ${SITE.brand}` },

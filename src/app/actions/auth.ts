@@ -1,17 +1,18 @@
 "use server";
 
+import { randomBytes } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { query, queryOne } from "@/lib/db";
 import { createSession, destroySession } from "@/lib/auth";
 import { allow, clientIp } from "@/lib/rate-limit";
-import { loginSchema, signupSchema } from "@/lib/validation";
+import { loginSchema, signupSchema, slugify } from "@/lib/validation";
 import { text, type FormState } from "@/lib/form";
 import { SITE } from "@/lib/site";
 
 // Hash falso para igualar el tiempo de respuesta cuando el email no existe.
 const DUMMY_HASH = "$2b$12$C6UzMDM.H6dfI/f/IKcEeO5B5zq6f0o3GZ4oFWx2R4X5Q8Hq1m9Q.";
-const PLAN_IDS = ["basico", "pro", "estudio"];
+const PLAN_IDS = ["esencial", "pro", "equipo"];
 
 export async function signupAction(_prev: FormState, fd: FormData): Promise<FormState> {
   // Honeypot: un humano nunca completa este campo oculto.
@@ -26,12 +27,12 @@ export async function signupAction(_prev: FormState, fd: FormData): Promise<Form
     name: text(fd, "name"),
     email: text(fd, "email"),
     password: text(fd, "password"),
-    agencyName: text(fd, "agencyName"),
+    venueName: text(fd, "venueName"),
   });
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   if (text(fd, "terms") !== "on") return { error: "Tenés que aceptar los términos y la política de privacidad." };
 
-  const { name, email, password, agencyName } = parsed.data;
+  const { name, email, password, venueName } = parsed.data;
   if (await queryOne("select 1 from users where email = $1", [email])) {
     return { error: "Ya existe una cuenta con ese email. Probá ingresar." };
   }
@@ -49,10 +50,17 @@ export async function signupAction(_prev: FormState, fd: FormData): Promise<Form
     throw e;
   }
 
-  await query(
-    "insert into agencies (user_id, name, trial_ends_at) values ($1, $2, now() + make_interval(days => $3))",
-    [userId, agencyName, SITE.trialDays],
-  );
+  // Slug unico: nombre + sufijo aleatorio corto.
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const slug = `${slugify(venueName)}-${randomBytes(2).toString("hex")}`;
+    const rows = await query(
+      `insert into venues (user_id, slug, name, trial_ends_at)
+       values ($1, $2, $3, now() + make_interval(days => $4)) on conflict (slug) do nothing returning id`,
+      [userId, slug, venueName, SITE.trialDays],
+    );
+    if (rows.length) break;
+    if (attempt === 4) return { error: "No pudimos crear tu carta. Probá de nuevo." };
+  }
 
   await createSession(userId);
   const plan = text(fd, "plan");

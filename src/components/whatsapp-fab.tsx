@@ -4,7 +4,7 @@ import { TrackedAnchor } from "@/components/tracked-link";
 export function WhatsappFab() {
   return (
     <TrackedAnchor
-      href={whatsappLink(`Hola ${SITE.brand}! Quiero info sobre Gestión de Alquileres.`)}
+      href={whatsappLink(`Hola ${SITE.brand}! Quiero info sobre CO Café para mi cafetería.`)}
       target="_blank"
       rel="noopener noreferrer"
       event="click_whatsapp"

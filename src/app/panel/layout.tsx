@@ -11,15 +11,14 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const user = await requireUser();
   const links = [
     { href: "/panel", label: "Resumen" },
-    { href: "/panel/cobros", label: "Cobros" },
-    { href: "/panel/contratos", label: "Contratos" },
-    { href: "/panel/propiedades", label: "Propiedades" },
-    { href: "/panel/contactos", label: "Contactos" },
+    { href: "/panel/pedidos", label: "Pedidos" },
+    { href: "/panel/carta", label: "Mi carta" },
+    { href: "/panel/mesas", label: "Mesas y QR" },
     { href: "/panel/ajustes", label: "Ajustes" },
   ];
   return (
     <>
-      <header className="border-b border-line bg-paper">
+      <header className="no-print border-b border-line bg-paper">
         <div className="container-x flex flex-wrap items-center justify-between gap-3 py-3">
           <Link href="/panel" aria-label="Mi panel">
             <Logo />

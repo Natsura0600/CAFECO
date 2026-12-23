@@ -95,11 +95,6 @@ h1, h2, h3 {
 }
 .sr-only-skip:focus { left: 0.5rem; top: 0.5rem; }
 
-@media print {
-  .no-print, [role="dialog"], .sr-only-skip { display: none !important; }
-  body { background: #fff; }
-}
-
 /* ---------- Movimiento (todo se apaga con "reducir movimiento") ---------- */
 .reveal { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
 .reveal.is-in { opacity: 1; transform: none; }
@@ -128,3 +123,8 @@ h1, h2, h3 {
   .bob, .marquee-track, .fillbar { animation: none !important; }
 }
 @media (max-width: 640px) { .marquee-track { animation-duration: 28s; } }
+
+@media print {
+  .no-print, [role="dialog"], .sr-only-skip { display: none !important; }
+  body { background: #fff; }
+}

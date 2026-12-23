@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { PhoneFrame, ScreenCobros, ScreenContrato, ScreenDatos, ScreenRecibo } from "@/components/app-screens";
+import { PhoneFrame, ScreenCarta, ScreenMesas, ScreenPanel, ScreenPedidos } from "@/components/app-screens";
 
 const STEPS = [
-  { title: "Cargás tus datos una vez", text: "Propietarios, inquilinos y propiedades. Con nombre y teléfono alcanza para empezar; el resto lo completás cuando quieras.", Screen: ScreenDatos },
-  { title: "Armás el contrato", text: "Alquiler, día de vencimiento y cómo se ajusta: ICL, IPC o un porcentaje fijo cada 1, 2, 3, 4, 6 o 12 meses.", Screen: ScreenContrato },
-  { title: "Cobrás y el sistema se ocupa", text: "Los cobros del mes aparecen solos. Registrás el pago, sale el recibo y te marca a quién avisarle.", Screen: ScreenCobros },
-  { title: "Cada pago queda en un recibo", text: "Numerado, con el nombre de tu inmobiliaria, listo para imprimir o guardar en PDF.", Screen: ScreenRecibo },
+  { title: "Cargás tu carta", text: "Categorías, productos y precios desde tu panel. Si preferís, en el plan Equipo la cargamos nosotros con una foto de tu carta actual.", Screen: ScreenPanel },
+  { title: "Imprimís un QR por mesa", text: "Cada mesa tiene su propio código. Lo imprimís, lo apoyás y listo: tus clientes ven siempre la carta actualizada.", Screen: ScreenMesas },
+  { title: "Tus clientes eligen y piden", text: "Escanean, arman el pedido con lo que quieren y suman aclaraciones. No instalan nada: se abre en el navegador del celular.", Screen: ScreenCarta },
+  { title: "El pedido aparece en tu panel", text: "Con la mesa, el nombre y el detalle ya cargados, y un aviso sonoro. Lo pasás a preparación, lo marcás listo y lo entregás.", Screen: ScreenPedidos },
 ];
 
 export function StepsShowcase() {

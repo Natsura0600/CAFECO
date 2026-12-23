@@ -14,12 +14,12 @@ export default async function IngresarPage() {
       <h1 className="mb-6 text-3xl">Ingresá a tu panel</h1>
       <LoginForm />
       <p className="mt-6 text-center text-sm">
-        ¿No tenés cuenta? <Link href="/registro" className="font-semibold underline underline-offset-2">Creá tu cuenta gratis</Link>
+        ¿No tenés cuenta? <Link href="/registro" className="font-semibold underline underline-offset-2">Creá tu carta gratis</Link>
       </p>
       <p className="mt-3 text-center text-sm text-ink-2">
         ¿Olvidaste tu contraseña?{" "}
         <a
-          href={whatsappLink(`Hola ${SITE.brand}! Olvidé mi contraseña de Gestión de Alquileres. Mi email es: `)}
+          href={whatsappLink(`Hola ${SITE.brand}! Olvidé mi contraseña de CO Café. Mi email es: `)}
           target="_blank"
           rel="noopener noreferrer"
           className="font-semibold text-ink underline underline-offset-2"

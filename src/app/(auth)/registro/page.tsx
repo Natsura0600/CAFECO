@@ -7,7 +7,7 @@ import { SignupForm } from "./signup-form";
 
 export const metadata: Metadata = {
   title: "Crear cuenta",
-  description: `Creá tu cuenta y probá ${SITE.product} ${SITE.trialDays} días gratis.`,
+  description: `Creá tu cuenta y probá CO Café ${SITE.trialDays} días gratis.`,
   robots: { index: false, follow: false },
 };
 
@@ -16,8 +16,8 @@ export default async function RegistroPage({ searchParams }: { searchParams: Pro
   const { plan = "" } = await searchParams;
   return (
     <>
-      <h1 className="text-3xl">Creá tu cuenta gratis</h1>
-      <p className="mb-6 mt-2 text-ink-2">{SITE.trialDays} días con todas las funciones, sin tarjeta.</p>
+      <h1 className="text-3xl">Creá tu carta gratis</h1>
+      <p className="mb-6 mt-2 text-ink-2">{SITE.trialDays} días de prueba, sin tarjeta.</p>
       <SignupForm plan={plan} />
       <p className="mt-6 text-center text-sm">
         ¿Ya tenés cuenta? <Link href="/ingresar" className="font-semibold underline underline-offset-2">Ingresar</Link>

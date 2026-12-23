@@ -2,9 +2,9 @@
 
 export const SITE = {
   brand: "CO Soluciones",
-  product: "Gestión de Alquileres",
-  tagline: "Contratos, cobros y ajustes de alquiler en un solo lugar.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  product: "CO Café",
+  tagline: "La carta de tu cafetería, siempre al día, y los pedidos de la mesa directo a tu panel.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://cafe.cosoluciones.app",
   whatsappNumber: "5491152495689",
   whatsappDisplay: "+54 9 11 5249-5689",
   email: "octi.caricato@gmail.com",
@@ -15,55 +15,59 @@ export function whatsappLink(message: string, phone: string = SITE.whatsappNumbe
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
 
-export type PlanId = "prueba" | "gratis" | "basico" | "pro" | "estudio";
+export type PlanId = "prueba" | "esencial" | "pro" | "equipo";
 
 export interface PlanInfo {
   id: Exclude<PlanId, "prueba">;
   name: string;
   priceArs: number;
-  /** Maximo de contratos vigentes. */
-  maxContracts: number;
   blurb: string;
   features: string[];
+  /** Máximo de productos. null = ilimitado. */
+  maxItems: number | null;
+  /** Permite elegir color de acento y quitar la marca de CO Café. */
+  customBrand: boolean;
+  /** Pedidos desde la mesa en el panel y QR por mesa. */
+  orders: boolean;
   highlighted?: boolean;
 }
 
 // PRECIOS DE EJEMPLO - a revisar por el dueno del negocio antes de publicar.
 export const PLANS: PlanInfo[] = [
   {
-    id: "gratis",
-    name: "Gratis",
-    priceArs: 0,
-    maxContracts: 1,
-    blurb: "Para probar con un contrato propio.",
-    features: ["1 contrato vigente", "Calendario de cobros", "Recibos imprimibles", "Ajuste por ICL, IPC o porcentaje"],
-  },
-  {
-    id: "basico",
-    name: "Básico",
-    priceArs: 20000,
-    maxContracts: 15,
-    blurb: "Para quien administra pocas propiedades.",
-    features: ["Hasta 15 contratos vigentes", "Todo lo del plan Gratis", "Vista de cobros para propietarios", "Avisos de vencimiento y ajuste"],
+    id: "esencial",
+    name: "Esencial",
+    priceArs: 15000,
+    blurb: "Para arrancar con tu carta con QR.",
+    features: ["1 carta con link y QR propios", "Hasta 30 productos", "Categorías y productos agotados", "Actualizaciones ilimitadas"],
+    maxItems: 30,
+    customBrand: false,
+    orders: false,
   },
   {
     id: "pro",
     name: "Pro",
-    priceArs: 40000,
-    maxContracts: 50,
-    blurb: "El plan de la mayoría de las inmobiliarias chicas.",
-    features: ["Hasta 50 contratos vigentes", "Todo lo del plan Básico", "Recordatorios de pago por WhatsApp y mail", "Soporte por WhatsApp"],
+    priceArs: 28000,
+    blurb: "El plan de la mayoría de las cafeterías.",
+    features: ["Todo lo del plan Esencial", "Productos ilimitados", "Pedidos desde la mesa en tu panel", "QR para cada mesa", "Color de tu marca y sin logo de CO Café"],
+    maxItems: null,
+    customBrand: true,
+    orders: true,
     highlighted: true,
   },
   {
-    id: "estudio",
-    name: "Estudio",
-    priceArs: 60000,
-    maxContracts: 150,
-    blurb: "Para carteras grandes.",
-    features: ["Hasta 150 contratos vigentes", "Todo lo del plan Pro", "Carga inicial de tus contratos por nuestro equipo", "Soporte prioritario"],
+    id: "equipo",
+    name: "Equipo",
+    priceArs: 45000,
+    blurb: "Nos ocupamos nosotros.",
+    features: ["Todo lo del plan Pro", "Cargamos tu carta por vos (hasta 100 productos)", "Diseño a medida con tu identidad", "Soporte prioritario por WhatsApp"],
+    maxItems: null,
+    customBrand: true,
+    orders: true,
   },
 ];
+
+export const TRIAL = { maxItems: null as number | null, customBrand: true, orders: true };
 
 export function formatArs(cents: number): string {
   const pesos = cents / 100;
@@ -79,23 +83,3 @@ export function formatArs(cents: number): string {
 export function planLabel(plan: PlanId): string {
   return plan === "prueba" ? "Prueba gratis" : (PLANS.find((p) => p.id === plan)?.name ?? plan);
 }
-
-export const ADJUSTMENT_LABELS = {
-  icl: "ICL (Índice de Contratos de Locación)",
-  ipc: "IPC (inflación)",
-  fijo: "Porcentaje fijo",
-  ninguno: "Sin ajuste",
-} as const;
-
-export type AdjustmentType = keyof typeof ADJUSTMENT_LABELS;
-
-export const EVERY_LABELS: Record<number, string> = {
-  1: "Cada mes",
-  2: "Cada 2 meses",
-  3: "Cada 3 meses (trimestral)",
-  4: "Cada 4 meses",
-  6: "Cada 6 meses (semestral)",
-  12: "Cada 12 meses (anual)",
-};
-
-export const PAYMENT_METHODS = ["Efectivo", "Transferencia", "Mercado Pago", "Cheque", "Otro"] as const;

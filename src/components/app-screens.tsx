@@ -9,132 +9,147 @@ export function PhoneFrame({ children, className = "" }: { children: React.React
   );
 }
 
-function Pill({ tone, children }: { tone: "ok" | "wait" | "late"; children: React.ReactNode }) {
-  const cls = tone === "ok" ? "bg-ok/12 text-ok" : tone === "late" ? "bg-danger/12 text-danger" : "bg-ink/8 text-ink-2";
-  return <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${cls}`}>{children}</span>;
-}
+const MENU: [string, string, string][] = [
+  ["Espresso", "Doble, grano de origen", "$ 2.800"],
+  ["Flat white", "Con leche texturizada", "$ 4.200"],
+  ["Cappuccino italiano", "Con cacao amargo", "$ 4.500"],
+  ["Medialunas de manteca x2", "Horneadas cada mañana", "$ 3.600"],
+];
 
-export function ScreenCobros() {
-  const rows: [string, string, string, "ok" | "wait" | "late", string][] = [
-    ["Mitre 345, 2º B", "Pérez, M.", "$ 350.000", "ok", "Pagado"],
-    ["San Martín 1020", "Gómez, L.", "$ 480.000", "wait", "Vence el 10"],
-    ["Lavalle 88", "Ríos, C.", "$ 295.000", "late", "Atrasado"],
-    ["Belgrano 512", "Sosa, A.", "$ 410.000", "ok", "Pagado"],
-  ];
+export function ScreenCarta() {
   return (
-    <div className="px-4 pb-4 pt-9">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-ink-2">Cobros de</p>
-      <p className="font-display text-xl font-semibold leading-tight">Diciembre 2026</p>
-      <div className="mt-3 rounded-2xl bg-ink p-3 text-cream">
-        <p className="text-[11px] opacity-80">Cobrado</p>
-        <p className="font-display text-lg font-semibold tabular-nums">$ 760.000 <span className="text-xs font-normal opacity-70">de $ 1.535.000</span></p>
-        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-cream/20">
-          <div className="fillbar h-full rounded-full bg-cream" style={{ ["--to" as string]: 0.49 }} />
-        </div>
+    <div className="pb-4">
+      <div className="bg-ink px-4 pb-4 pt-9 text-cream">
+        <p className="text-[10px] font-bold uppercase tracking-widest opacity-70">Mesa 4</p>
+        <p className="font-display text-xl font-semibold">Café Aurora</p>
       </div>
-      <ul className="mt-3 divide-y divide-line text-xs">
-        {rows.map(([addr, who, amount, tone, label]) => (
-          <li key={addr} className="flex items-center justify-between gap-2 py-2.5">
+      <div className="flex gap-1.5 overflow-hidden px-4 py-2.5 text-[11px] font-bold">
+        <span className="rounded-full border-2 border-ink bg-ink px-3 py-1 text-cream">Cafés</span>
+        <span className="rounded-full border-2 border-ink px-3 py-1">Panadería</span>
+        <span className="rounded-full border-2 border-ink px-3 py-1">Dulces</span>
+      </div>
+      <ul className="divide-y divide-line px-4 text-xs">
+        {MENU.map(([name, desc, price], i) => (
+          <li key={name} className="flex items-center justify-between gap-2 py-2.5">
             <span className="min-w-0">
-              <span className="block truncate font-semibold">{addr}</span>
-              <span className="text-[11px] text-ink-2">{who}</span>
+              <span className="block truncate font-semibold">{name}</span>
+              <span className="text-[11px] text-ink-2">{desc}</span>
             </span>
             <span className="shrink-0 text-right">
-              <span className="block font-semibold tabular-nums">{amount}</span>
-              <Pill tone={tone}>{label}</Pill>
+              <span className="block font-semibold tabular-nums">{price}</span>
+              {i === 1 ? (
+                <span className="mt-1 inline-flex items-center rounded-full bg-ink px-2 py-0.5 text-[11px] font-bold text-cream">− 2 +</span>
+              ) : (
+                <span className="mt-1 inline-block rounded-full border-2 border-ink px-2 py-0.5 text-[10px] font-bold">Agregar</span>
+              )}
             </span>
           </li>
         ))}
       </ul>
+      <div className="mx-4 mt-3 flex items-center justify-between rounded-full bg-ink px-4 py-3 text-xs font-semibold text-cream">
+        <span>Ver mi pedido (3)</span>
+        <span className="tabular-nums">$ 12.000</span>
+      </div>
     </div>
   );
 }
 
-export function ScreenDatos() {
-  const people: [string, string, string][] = [
-    ["Marta Pérez", "Propietaria", "MP"],
-    ["Luciano Gómez", "Inquilino", "LG"],
-    ["Carolina Ríos", "Inquilina", "CR"],
-  ];
+export function ScreenPanel() {
   return (
     <div className="px-4 pb-4 pt-9">
-      <p className="font-display text-xl font-semibold">Contactos</p>
-      <div className="mt-3 rounded-xl border border-line bg-cream px-3 py-2 text-[11px] text-ink-2">Buscar por nombre o teléfono</div>
-      <ul className="mt-3 space-y-2">
-        {people.map(([name, role, ini]) => (
-          <li key={name} className="flex items-center gap-3 rounded-2xl border border-line p-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-[11px] font-bold text-cream">{ini}</span>
-            <span className="text-xs">
-              <span className="block font-semibold">{name}</span>
-              <span className="text-ink-2">{role}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-4 text-[11px] font-bold uppercase tracking-widest text-ink-2">Propiedades</p>
-      <ul className="mt-2 space-y-2 text-xs">
-        <li className="rounded-2xl bg-cream-2 p-2.5 font-semibold">Mitre 345, 2º B <span className="font-normal text-ink-2">· Dpto 2 amb.</span></li>
-        <li className="rounded-2xl bg-cream-2 p-2.5 font-semibold">Lavalle 88 <span className="font-normal text-ink-2">· Local</span></li>
-      </ul>
-    </div>
-  );
-}
-
-export function ScreenContrato() {
-  return (
-    <div className="px-4 pb-4 pt-9">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-ink-2">Nuevo contrato</p>
-      <p className="font-display text-xl font-semibold leading-tight">Lavalle 88</p>
-      <dl className="mt-3 space-y-2 text-xs">
-        {[
-          ["Inquilino", "Carolina Ríos"],
-          ["Alquiler inicial", "$ 295.000"],
-          ["Vence cada mes el", "día 10"],
-          ["Duración", "36 meses"],
-        ].map(([k, v]) => (
-          <div key={k} className="flex justify-between border-b border-line pb-2">
-            <dt className="text-ink-2">{k}</dt>
-            <dd className="font-semibold">{v}</dd>
+      <p className="text-[10px] font-bold uppercase tracking-widest text-ink-2">Mi carta</p>
+      <p className="font-display text-xl font-semibold">Cafés</p>
+      <ul className="mt-3 space-y-2 text-xs">
+        <li className="rounded-2xl border border-line p-2.5">
+          <div className="flex items-center justify-between">
+            <span className="font-semibold">Flat white</span>
+            <span className="rounded-lg bg-cream-2 px-2 py-1 font-semibold tabular-nums">$ 4.200</span>
           </div>
-        ))}
-      </dl>
-      <p className="mt-4 text-[10px] font-bold uppercase tracking-widest text-ink-2">Ajuste</p>
-      <div className="mt-2 grid grid-cols-3 gap-1.5 text-center text-[11px] font-bold">
-        <span className="rounded-xl bg-ink py-2 text-cream">ICL</span>
-        <span className="rounded-xl border border-line py-2">IPC</span>
-        <span className="rounded-xl border border-line py-2">% fijo</span>
-      </div>
-      <p className="mt-2 text-xs text-ink-2">Cada <strong className="text-ink">6 meses</strong></p>
+          <p className="mt-1 text-[11px] font-bold text-ok">✓ Precio actualizado</p>
+        </li>
+        <li className="rounded-2xl border border-line p-2.5">
+          <div className="flex items-center justify-between">
+            <span className="font-semibold">Cold brew</span>
+            <span className="rounded-full bg-danger/12 px-2 py-0.5 text-[10px] font-bold text-danger">Agotado</span>
+          </div>
+          <p className="mt-1 text-[11px] text-ink-2">Un toque y vuelve a estar disponible.</p>
+        </li>
+        <li className="rounded-2xl border border-line p-2.5">
+          <div className="flex items-center justify-between">
+            <span className="font-semibold">Espresso</span>
+            <span className="tabular-nums text-ink-2">$ 2.800</span>
+          </div>
+        </li>
+      </ul>
+      <div className="mt-3 rounded-2xl border border-dashed border-ink-2 p-3 text-center text-[11px] font-bold">+ Agregar producto</div>
       <div className="mt-3 rounded-2xl bg-cream-2 p-3 text-xs">
-        <p className="font-semibold">Próximo ajuste: 10/01/2027</p>
-        <p className="text-ink-2">ICL +18,4 % → <strong className="text-ink">$ 349.000</strong></p>
+        <p className="font-semibold">Tu carta está publicada</p>
+        <p className="text-ink-2">cafe.cosoluciones.app/c/cafe-aurora</p>
       </div>
     </div>
   );
 }
 
-export function ScreenRecibo() {
+function FakeQr() {
+  const cells = Array.from({ length: 49 }, (_, i) => ((i * 7 + (i >> 2) * 3) % 5 < 2 ? 1 : 0));
+  return (
+    <div className="grid h-16 w-16 grid-cols-7 gap-px rounded-md bg-white p-1">
+      {cells.map((on, i) => (
+        <span key={i} className={on ? "bg-ink" : "bg-transparent"} />
+      ))}
+    </div>
+  );
+}
+
+export function ScreenMesas() {
   return (
     <div className="px-4 pb-4 pt-9">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-ink-2">Pago registrado</p>
-      <p className="font-display text-xl font-semibold">Recibo N.º 128</p>
-      <div className="mt-3 rounded-2xl border border-dashed border-ink-2 bg-white/60 p-3 text-xs">
-        <p className="font-semibold">Mitre 345, 2º B</p>
-        <p className="text-ink-2">Pérez, Martín · Diciembre 2026</p>
-        <div className="mt-3 flex items-end justify-between border-t border-line pt-3">
-          <span className="text-ink-2">Total cobrado</span>
-          <span className="font-display text-lg font-semibold tabular-nums">$ 350.000</span>
+      <p className="text-[10px] font-bold uppercase tracking-widest text-ink-2">Mesas y pedidos</p>
+      <p className="font-display text-xl font-semibold">8 mesas</p>
+      <ul className="mt-3 grid grid-cols-2 gap-2">
+        {[1, 2, 3, 4].map((m) => (
+          <li key={m} className="flex flex-col items-center rounded-2xl border border-line p-2 text-xs">
+            <span className="font-display font-semibold">Mesa {m}</span>
+            <FakeQr />
+          </li>
+        ))}
+      </ul>
+      <div className="mt-3 rounded-full bg-ink py-2.5 text-center text-[11px] font-bold text-cream">Imprimir los QR</div>
+    </div>
+  );
+}
+
+export function ScreenPedidos() {
+  return (
+    <div className="px-3 pb-4 pt-9">
+      <p className="px-1 text-[10px] font-bold uppercase tracking-widest text-ink-2">Pedidos</p>
+      <p className="px-1 font-display text-xl font-semibold">2 nuevos</p>
+      <div className="mt-3 space-y-2.5 text-xs">
+        <div className="rounded-2xl border-2 border-ink bg-paper p-3">
+          <div className="flex items-center justify-between">
+            <span className="font-display text-base font-semibold">N.º 12 · Mesa 4</span>
+            <span className="text-[10px] text-ink-2">16:42 hs</span>
+          </div>
+          <p className="text-ink-2">Lucía</p>
+          <p className="mt-2"><strong>2 ×</strong> Flat white</p>
+          <p><strong>1 ×</strong> Medialunas x2</p>
+          <p className="mt-1 rounded-lg bg-cream-2 p-1.5">“Sin azúcar”</p>
+          <div className="mt-2 flex items-center justify-between">
+            <span className="font-semibold tabular-nums">$ 12.000</span>
+            <span className="rounded-full bg-ink px-3 py-1 text-[11px] font-bold text-cream">Preparar</span>
+          </div>
         </div>
-        <p className="mt-1 text-right text-[11px] font-bold text-ok">Sin saldo</p>
-      </div>
-      <div className="mt-3 grid grid-cols-2 gap-2 text-center text-[11px] font-bold">
-        <span className="rounded-xl bg-ink py-2.5 text-cream">Imprimir</span>
-        <span className="rounded-xl border border-line py-2.5">Guardar PDF</span>
-      </div>
-      <div className="mt-4 rounded-2xl bg-cream-2 p-3 text-xs">
-        <p className="font-semibold">Lavalle 88 · Atrasado</p>
-        <p className="mt-0.5 text-ink-2">Recordatorio listo para enviar por WhatsApp.</p>
-        <span className="mt-2 inline-block rounded-full bg-ink px-3 py-1.5 text-[11px] font-bold text-cream">Avisar a Carolina</span>
+        <div className="rounded-2xl border border-line bg-paper p-3">
+          <div className="flex items-center justify-between">
+            <span className="font-display text-base font-semibold">N.º 11 · Mesa 2</span>
+            <span className="text-[10px] text-ink-2">16:38 hs</span>
+          </div>
+          <p className="mt-2"><strong>1 ×</strong> Cappuccino italiano</p>
+          <div className="mt-2 flex items-center justify-between">
+            <span className="font-semibold tabular-nums">$ 4.500</span>
+            <span className="rounded-full border-2 border-ink px-3 py-1 text-[11px] font-bold">Marcar listo</span>
+          </div>
+        </div>
       </div>
     </div>
   );

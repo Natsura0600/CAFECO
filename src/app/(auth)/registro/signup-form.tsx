@@ -13,7 +13,7 @@ export function SignupForm({ plan }: { plan: string }) {
       <Honeypot />
       <input type="hidden" name="plan" value={plan} />
       <Field label="Tu nombre" name="name" autoComplete="name" maxLength={80} />
-      <Field label="Nombre de tu inmobiliaria" name="agencyName" autoComplete="organization" maxLength={100} placeholder="Ej: Inmobiliaria Del Parque" />
+      <Field label="Nombre de tu cafetería" name="venueName" autoComplete="organization" maxLength={80} placeholder="Ej: Café Aurora" />
       <Field label="Email" name="email" type="email" autoComplete="email" maxLength={160} inputMode="email" />
       <Field
         label="Contraseña"
@@ -33,7 +33,7 @@ export function SignupForm({ plan }: { plan: string }) {
         </label>
       </div>
       <FormMessage state={state} />
-      <SubmitButton pendingText="Creando tu cuenta…">Crear mi cuenta gratis</SubmitButton>
+      <SubmitButton pendingText="Creando tu cuenta…">Crear mi carta gratis</SubmitButton>
     </form>
   );
 }

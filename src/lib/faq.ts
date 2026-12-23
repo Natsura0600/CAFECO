@@ -2,20 +2,8 @@ import { SITE } from "@/lib/site";
 
 export const FAQ = [
   {
-    q: "¿De dónde salen los índices ICL e IPC?",
-    a: "Cargamos en la plataforma los valores oficiales publicados por el BCRA (ICL) y el INDEC (IPC). Si falta algún dato, el sistema te avisa y siempre podés ingresar el porcentaje a mano.",
-  },
-  {
-    q: "¿El cálculo del ajuste reemplaza lo que dice el contrato?",
-    a: "No. Es una ayuda para ahorrar tiempo: te muestra el cálculo y vos lo confirmás o lo corregís. Siempre verificalo contra las cláusulas de tu contrato.",
-  },
-  {
-    q: "¿Puedo cargar contratos que ya están en curso?",
-    a: "Sí. Cargás la fecha del último ajuste y el alquiler actual. Los cobros se generan desde el mes en que cargás el contrato.",
-  },
-  {
-    q: "¿El sistema cobra a mis inquilinos?",
-    a: "Por ahora no: registrás los pagos que recibís (efectivo, transferencia, etc.) y se emite el recibo. El cobro online es algo que podemos sumar más adelante.",
+    q: "¿Necesito saber de tecnología para usarlo?",
+    a: "No. Si sabés usar WhatsApp, sabés usar tu panel. Además, si querés, en el plan Equipo cargamos tu carta por vos.",
   },
   {
     q: "¿Cómo pago mi plan?",
@@ -23,11 +11,23 @@ export const FAQ = [
   },
   {
     q: "¿Qué pasa cuando termina la prueba gratis?",
-    a: "Pasás automáticamente al plan Gratis (1 contrato vigente). No perdés ningún dato: seguís viendo todo y, cuando actives un plan, volvés a cargar sin límite.",
+    a: "Si no elegís un plan, tu carta se pausa (no se borra). Cuando actives un plan, vuelve a estar online con todo lo que cargaste.",
+  },
+  {
+    q: "¿Cómo funcionan los pedidos desde la mesa?",
+    a: "Cada mesa tiene su QR. El cliente elige productos en la carta y toca “Enviar pedido”: te aparece al instante en tu panel, en Pedidos, con la mesa, el nombre y el detalle, y con un aviso sonoro. Vos lo pasás a preparación, lo marcás listo y lo entregás. Disponible en los planes Pro y Equipo.",
+  },
+  {
+    q: "¿Cobran los pedidos o procesan pagos?",
+    a: "No. CO Café no procesa pagos: el cliente paga en tu local como siempre. Los pedidos se guardan en tu panel por 30 días y después se borran solos.",
+  },
+  {
+    q: "¿Mis clientes tienen que descargar una app?",
+    a: "No. Escanean el QR o abren el link y la carta se muestra en el navegador del celular.",
   },
   {
     q: "¿Puedo cancelar cuando quiera?",
-    a: "Sí. No hay permanencia mínima y podés eliminar tu cuenta y todos tus datos desde Ajustes en cualquier momento.",
+    a: "Sí. No hay permanencia mínima. Podés eliminar tu cuenta y tus datos desde tu panel en cualquier momento.",
   },
   {
     q: "¿Los precios incluyen IVA?",

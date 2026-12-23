@@ -6,7 +6,7 @@ import { ContactForm } from "./contact-form";
 
 export const metadata: Metadata = {
   title: "Contacto",
-  description: `Escribinos por WhatsApp (${SITE.whatsappDisplay}), por email o con el formulario. Te ayudamos a empezar con la gestión de tus alquileres.`,
+  description: `Escribinos por WhatsApp (${SITE.whatsappDisplay}), por email o con el formulario. Te ayudamos a armar la carta digital de tu local.`,
   alternates: { canonical: "/contacto" },
 };
 
@@ -24,15 +24,15 @@ export default function ContactoPage() {
       />
       <div>
         <p className="eyebrow">Contacto</p>
-        <h1 className="mt-3 text-4xl sm:text-5xl">Hablemos de tus alquileres</h1>
+        <h1 className="mt-3 text-4xl sm:text-5xl">Hablemos de tu carta</h1>
         <p className="mt-5 text-lg text-ink-2">
-          Contanos cuántos contratos administrás y cómo trabajás hoy. Te respondemos lo antes posible.
+          Contanos de tu cafetería y cómo podemos ayudarte. Te respondemos lo antes posible.
         </p>
         <ul className="mt-8 space-y-5">
           <li>
             <p className="font-semibold">WhatsApp</p>
             <TrackedAnchor
-              href={whatsappLink("Hola CO Soluciones! Quiero consultar por Gestión de Alquileres.")}
+              href={whatsappLink("Hola CO Soluciones! Quiero consultar por CO Café.")}
               target="_blank"
               rel="noopener noreferrer"
               event="click_whatsapp"

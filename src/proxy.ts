@@ -9,7 +9,7 @@ export function proxy(request: NextRequest) {
   const csp = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
-    // 'unsafe-inline' solo en estilos (atributos style de Next/React); los scripts usan nonce.
+    // 'unsafe-inline' solo en estilos: se necesita para el color de acento de cada carta (atributo style).
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self'",
